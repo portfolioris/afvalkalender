@@ -1,0 +1,31 @@
+import { events } from "../../index";
+
+const handler = async function (event, context) {
+    let response = `
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Portfolioris//NONSGML Afvalkalender v1.0//NL
+`;
+//     events.forEach((event) => {
+//         response += `
+// BEGIN:VEVENT
+// UID:20230610T172345Z-AF23B2@example.com
+// DTSTAMP:20230610T172345Z
+// DTSTART:20230406
+// DTEND:20230406
+// SUMMARY:Oud papier
+// END:VEVENT
+//         `;
+//     });
+
+    response += `
+END:VCALENDAR
+`;
+    // your server-side functionality
+    return {
+        statusCode: 200,
+        body: response,
+    };
+};
+
+export { handler };
