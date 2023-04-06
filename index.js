@@ -11,7 +11,7 @@ import fs from 'fs';
 // const res = await req.text();
 
 // for testing: read from local file
-const res = fs.readFileSync('./De Afvalwijzer - Roosenburgstraat 38 5624jt EINDHOVEN.html');
+const res = fs.readFileSync(__dirname + './De Afvalwijzer - Roosenburgstraat 38 5624jt EINDHOVEN.html');
 const dom = new JSDOM(res);
 
 const $month = dom.window.document.querySelector('#april-2023');
