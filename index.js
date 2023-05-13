@@ -1,5 +1,6 @@
 import cheerio from 'cheerio';
-import fs from 'fs';
+/*
+// import fs from 'fs';
 
 // const year = 2023;
 // const zipcode = '5624jt';
@@ -7,24 +8,53 @@ import fs from 'fs';
 //
 // const url = 'https://www.mijnafvalwijzer.nl/nl/';
 // const req = await fetch(`${url}${zipcode}/${number}/`);
-//
-// const res = await req.text();
+
+    const url = 'https://lustrous-klepon-e7b6fc.netlify.app/dummy.html';
+    const res = await fetch(url);
+
 
 // for testing: read from local file
-const res = fs.readFileSync('./dummy.html');
-const $ = cheerio.load(res);
+// const res = fs.readFileSync('./dummy.html');
+    const $ = cheerio.load(res);
 
-const $month = $('#april-2023');
-const $events = $('table', $month);
+    const $month = $('#april-2023');
+    const $events = $('table', $month);
 
-const events = $events.map((i, $event) => {
-    const $date = $('.span-line-break', $event);
-    const $name = $('.afvaldescr', $event);
-    const date = new Date(Date.parse($date.text()));
-    return {
-        date,
-        name: $name.text(),
+    const events = $events.map((i, $event) => {
+        const $date = $('.span-line-break', $event);
+        const $name = $('.afvaldescr', $event);
+        const date = new Date(Date.parse($date.text()));
+        return {
+            date,
+            name: $name.text(),
+        }
+    }).get();
+
+    const events2 = () => {
+        return 'foo';
     }
-}).get();
 
-export { events };
+export { events2 };
+*/
+ export const events = async () => {
+     const url = 'https://lustrous-klepon-e7b6fc.netlify.app/dummy.html';
+     const res = await fetch(url);
+     const html = await res.text();
+     const $ = cheerio.load(html);
+
+     const $month = $('#april-2023');
+     const $events = $('table', $month);
+
+     const events = $events.map((i, $event) => {
+         const $date = $('.span-line-break', $event);
+         const $name = $('.afvaldescr', $event);
+         const date = new Date(Date.parse($date.text()));
+
+         return {
+             date,
+             name: $name.text(),
+         }
+     }).get();
+
+    return events;
+ };
