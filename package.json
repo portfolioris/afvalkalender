@@ -12,7 +12,8 @@
   "author": "Joris Hulsbosch",
   "license": "ISC",
   "dependencies": {
-    "jsdom": "^21.1.1"
+    "cheerio": "^1.0.0-rc.12",
+    "jsdom": "^22.0.0"
   },
   "devDependencies": {
     "nodemon": "^2.0.22"
