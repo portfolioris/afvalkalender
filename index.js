@@ -1,4 +1,4 @@
-import { JSDOM } from 'jsdom';
+import cheerio from 'cheerio';
 import fs from 'fs';
 
 // const year = 2023;
@@ -12,22 +12,19 @@ import fs from 'fs';
 
 // for testing: read from local file
 const res = fs.readFileSync('./dummy.html');
-const dom = new JSDOM(res);
+const $ = cheerio.load(res);
 
-const $month = dom.window.document.querySelector('#april-2023');
-const $events = $month.querySelectorAll('table');
+const $month = $('#april-2023');
+const $events = $('table', $month);
 
-const events = [...$events].map($event => {
-    const $date = $event.querySelector('.span-line-break');
-    const $name = $event.querySelector('.afvaldescr');
-    const date = new Date(Date.parse($date.textContent));
-
+const events = $events.map((i, $event) => {
+    const $date = $('.span-line-break', $event);
+    const $name = $('.afvaldescr', $event);
+    const date = new Date(Date.parse($date.text()));
     return {
         date,
-        name: $name.textContent,
+        name: $name.text(),
     }
-});
+}).get();
 
-console.log(events);
 export { events };
-// console.log(dom.window.document.querySelectorAll('#april-2023 .span-line-break'));
