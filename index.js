@@ -49,7 +49,9 @@ export { events2 };
      const events = $events.map((i, $event) => {
          const $date = $('.span-line-break', $event);
          const $name = $('.afvaldescr', $event);
-         const date = new Date(Date.parse($date.text()));
+         const date = new Date(Date.parse($date.text() + ' 2023 12:00:00'));
+
+         console.log($date.text())
 
          return {
              date,
