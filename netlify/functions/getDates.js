@@ -1,11 +1,11 @@
 import { events } from "../../index";
 
-// import all from '../../index.js';
-// console.log(events());
-
+const formatDate = (date) => {
+    return `${date.getFullYear()}${(date.getMonth() + 1).toString().padStart(2, '0')}${date.getDate().toString().padStart(2, '0')}`;
+}
 const handler = async function (event, context) {
     const fetchedEvents = await events();
-    // console.log(await events());
+    console.log(fetchedEvents);
     // const eee = await events;
     let response = `
 BEGIN:VCALENDAR
@@ -13,20 +13,17 @@ VERSION:2.0
 PRODID:-//Portfolioris//NONSGML Afvalkalender v1.0//NL
 `;
     fetchedEvents.forEach((event) => {
-        response += `
-BEGIN:VEVENT
-UID:20230610T172345Z-AF23B2@example.com
-DTSTAMP:20230610T172345Z
-DTSTART:20230406
-DTEND:20230406
-SUMMARY:Oud papier
+        response += `BEGIN:VEVENT
+UID:${event.date.toISOString()}@afvalkalender
+DTSTAMP:${formatDate(event.date)}T000000
+DTSTART:${formatDate(event.date)}
+DTEND:${formatDate(event.date)}
+SUMMARY:${event.name}
 END:VEVENT
-        `;
+`;
     })
 
-    response += `
-END:VCALENDAR
-`;
+    response += `END:VCALENDAR`;
     // your server-side functionality
     return {
         statusCode: 200,
