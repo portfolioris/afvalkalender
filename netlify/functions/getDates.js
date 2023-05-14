@@ -5,7 +5,7 @@ const formatDate = (date) => {
 }
 const handler = async function (event, context) {
     const fetchedEvents = await events();
-    console.log(fetchedEvents);
+    // console.log(fetchedEvents);
     // const eee = await events;
     let response = `
 BEGIN:VCALENDAR
