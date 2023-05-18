@@ -28,6 +28,9 @@ END:VEVENT
     return {
         statusCode: 200,
         body: response,
+        headers: {
+            'Content-Type': 'text/calendar',
+        }
     };
 };
 
