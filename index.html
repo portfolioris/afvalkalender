@@ -1,10 +1,29 @@
+<script>
+    const zipcodeRegex = '[1-9][0-9]{3}s?[a-zA-Z]{2}';
+</script>
+
+<main>
+    <h1>Afvalkalender</h1>
+
+    <p>Toon afvalophaaldagen in je eigen agenda.</p>
+
+    <h2>Waarom?</h2>
+
+    <p>
+        Er zijn twee mogelijkheden om de afvalophaaldagen te bekijken: via een site, of via
+        een app. Plaatsen waar je nooit komt. Een logischere plek waar momenten met belangrijke datums
+        staan: je eigen agenda-app of applicatie.
+    </p>
+</main>
+
 <form method="post">
     <label for="zipcode">Postcode</label>
-    <input type="text" id="zipcode" name="zipcode" required>
+    <input type="text" id="zipcode" name="zipcode" required pattern="[1-9][0-9]{3}s?[a-zA-Z]{2}" placeholder="1234 AB" autocomplete="postal-code" />
 
     <label for="housenumber">Huisnummer</label>
-    <input type="text" id="housenumber" pattern="[0-9]" name="housenumber">
+    <input type="text" id="housenumber" pattern="[0-9]" inputmode="numeric" name="housenumber" />
 
     <button type="submit">Versturen</button>
 </form>
 
+<input type="text" id="calendar" readonly value="http://localhost:8888/cal.ics" />

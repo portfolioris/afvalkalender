@@ -5,26 +5,21 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "net": "netlify dev"
+    "dev": "netlify dev"
   },
   "author": "Joris Hulsbosch",
   "license": "ISC",
   "dependencies": {
     "cheerio": "^1.0.0-rc.12",
-    "jsdom": "^22.0.0",
     "node-fetch": "^3.3.1"
   },
   "devDependencies": {
-    "nodemon": "^2.0.22",
-    "@sveltejs/adapter-auto": "^2.0.0",
-    "@sveltejs/kit": "^1.5.0",
+    "@netlify/functions": "^1.6.0",
     "eslint": "^8.28.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-svelte": "^2.26.0",
+    "nodemon": "^2.0.22",
     "prettier": "^2.8.0",
-    "prettier-plugin-svelte": "^2.8.1",
-    "svelte": "^3.54.0",
     "vite": "^4.3.0"
   }
 }

@@ -1,0 +1,29 @@
+import { events } from "../../../index.js";
+
+const formatDate = (date) => {
+  return `${date.getFullYear()}${(date.getMonth() + 1).toString().padStart(2, '0')}${date
+    .getDate()
+    .toString()
+    .padStart(2, '0')}`;
+};
+
+export const generateIcs = async (data) => {
+  const fetchedEvents = await events();
+  let response = `
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Portfolioris//NONSGML Afvalkalender v1.0//NL
+`;
+  fetchedEvents.forEach((event) => {
+    response += `BEGIN:VEVENT
+UID:${event.date.toISOString()}@afvalkalender
+DTSTAMP:${formatDate(event.date)}T000000
+DTSTART:${formatDate(event.date)}
+DTEND:${formatDate(event.date)}
+SUMMARY:${event.name}
+END:VEVENT
+`;
+  });
+
+  response += `END:VCALENDAR`;
+}
