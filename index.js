@@ -23,7 +23,7 @@ const months = [
      const html = await res.text();
      const $ = cheerio.load(html);
 
-     const $year = $('#jaar-2023');
+     const $year = $('#jaar-2024');
      const $events = $('table', $year);
 
      const events = $events.map((i, $event) => {
