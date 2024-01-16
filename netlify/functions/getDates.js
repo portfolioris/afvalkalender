@@ -32,7 +32,7 @@ END:VEVENT
 		statusCode: 200,
 		body: response,
 		headers: {
-			// 'Content-Type': 'text/calendar',
+			'Content-Type': 'text/calendar'
 		}
 	};
 };
