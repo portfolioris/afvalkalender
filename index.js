@@ -2,43 +2,45 @@ import cheerio from 'cheerio';
 import fetch from 'node-fetch';
 
 const months = [
-    ['januari', 'january'],
-    ['februari', 'february'],
-    ['maart', 'march'],
-    ['april', 'april'],
-    ['mei', 'may'],
-    ['juni', 'june'],
-    ['juli', 'july'],
-    ['augustus', 'august'],
-    ['september', 'september'],
-    ['oktober', 'october'],
-    ['november', 'november'],
-    ['december', 'december'],
-]
+	['januari', 'january'],
+	['februari', 'february'],
+	['maart', 'march'],
+	['april', 'april'],
+	['mei', 'may'],
+	['juni', 'june'],
+	['juli', 'july'],
+	['augustus', 'august'],
+	['september', 'september'],
+	['oktober', 'october'],
+	['november', 'november'],
+	['december', 'december']
+];
 
- export const events = async () => {
-     // const url = 'https://lustrous-klepon-e7b6fc.netlify.app/dummy.html';
-     const url = 'https://www.mijnafvalwijzer.nl/nl/5624jt/36/';
-     const res = await fetch(url);
-     const html = await res.text();
-     const $ = cheerio.load(html);
+export const events = async () => {
+	// const url = 'https://lustrous-klepon-e7b6fc.netlify.app/dummy.html';
+	const url = 'https://www.mijnafvalwijzer.nl/nl/5624jt/36/';
+	const res = await fetch(url);
+	const html = await res.text();
+	const $ = cheerio.load(html);
 
-     const $year = $('#jaar-2024');
-     const $events = $('table', $year);
+	const $year = $('#jaar-2024');
+	const $events = $('table', $year);
 
-     const events = $events.map((i, $event) => {
-         const $date = $('.span-line-break', $event);
-         const $name = $('.afvaldescr', $event);
-         const dateParts = $date.text().split(' ');
-         const enMonth = months.find((month) => month[0] === dateParts[2]);
-         dateParts[2] = enMonth[1];
-         const date = new Date(Date.parse(`${dateParts[1]} ${dateParts[2]} 2023 12:00:00`));
+	const events = $events
+		.map((i, $event) => {
+			const $date = $('.span-line-break', $event);
+			const $name = $('.afvaldescr', $event);
+			const dateParts = $date.text().split(' ');
+			const enMonth = months.find((month) => month[0] === dateParts[2]);
+			dateParts[2] = enMonth[1];
+			const date = new Date(Date.parse(`${dateParts[1]} ${dateParts[2]} 2024 12:00:00`));
 
-         return {
-             date,
-             name: $name.text(),
-         }
-     }).get();
+			return {
+				date,
+				name: $name.text()
+			};
+		})
+		.get();
 
-    return events;
- };
+	return events;
+};
