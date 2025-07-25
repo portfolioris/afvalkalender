@@ -24,7 +24,7 @@ export const events = async () => {
 	const $ = cheerio.load(html);
 
 	const $year = $('#jaar-2025');
-	const $events = $('table', $year);
+	const $events = $('.wasteInfoIcon', $year);
 
 	const events = $events
 		.map((i, $event) => {
