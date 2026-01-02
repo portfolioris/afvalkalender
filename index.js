@@ -23,7 +23,7 @@ export const events = async () => {
 	const html = await res.text();
 	const $ = cheerio.load(html);
 
-	const $year = $('#jaar-2025');
+	const $year = $('#jaar-2026');
 	const $events = $('.wasteInfoIcon', $year);
 
 	const events = $events
@@ -33,7 +33,7 @@ export const events = async () => {
 			const dateParts = $date.text().split(' ');
 			const enMonth = months.find((month) => month[0] === dateParts[2]);
 			dateParts[2] = enMonth[1];
-			const date = new Date(Date.parse(`${dateParts[1]} ${dateParts[2]} 2025 12:00:00`));
+			const date = new Date(Date.parse(`${dateParts[1]} ${dateParts[2]} 2026 12:00:00`));
 
 			return {
 				date,
