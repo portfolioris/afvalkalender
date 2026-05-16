@@ -1,0 +1,25 @@
+@import url("reset.css") layer(reset);
+
+:root {
+    --font-family: sans-serif;
+    --color-border: #ccc;
+    --space-1: 0.5rem;
+    --space-2: calc(var(--space-1) * 2);
+    --space-3: calc(var(--space-1) * 3);
+    --space-4: calc(var(--space-1) * 4);
+    --border-radius-input: calc(var(--space-1) / 2);
+    --border-input: 1px solid var(--color-border);
+
+    font-family: var(--font-family), sans-serif;
+}
+
+@property --color-primary {
+    syntax: "<color>";
+    initial-value: #00529C;
+    inherits: false;
+}
+
+:where(a) {
+    text-decoration: none;
+    color: var(--color-primary);
+}
